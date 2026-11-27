@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7f4" />
+    <meta
+      name="description"
+      content="A frontend prototype for CT-based emphysema assessment using a deep ensemble and LLM."
+    />
+    <title>PulmoInsight — Emphysema Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-lungs" viewBox="0 0 24 24">
+        <path d="M12 11V4m0 7c-1.6-2.7-3-4-4.1-4-1.6 0-2.4 2.4-3.1 5.2-.8 3.2-.6 6.8 2.2 7.4 2.2.5 4-1.2 5-4v-4.6Zm0 0c1.6-2.7 3-4 4.1-4 1.6 0 2.4 2.4 3.1 5.2.8 3.2.6 6.8-2.2 7.4-2.2.5-4-1.2-5-4v-4.6Z" />
+      </symbol>
+      <symbol id="icon-grid" viewBox="0 0 24 24">
+        <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+        <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+        <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+        <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+      </symbol>
+      <symbol id="icon-scan" viewBox="0 0 24 24">
+        <path d="M4 7V5a1 1 0 0 1 1-1h2m10 0h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2m-10 0H5a1 1 0 0 1-1-1v-2M4 12h16M12 4v16" />
+      </symbol>
+      <symbol id="icon-folder" viewBox="0 0 24 24">
+        <path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-10Z" />
+        <path d="M3.8 10h16.4" />
+      </symbol>
+      <symbol id="icon-report" viewBox="0 0 24 24">
+        <path d="M7 3.5h7l4 4v13H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z" />
+        <path d="M14 3.5v4h4M8.5 12h7m-7 3.5h7m-7 3.5h4" />
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="10.8" cy="10.8" r="6.3" />
+        <path d="m15.5 15.5 4 4" />
+      </symbol>
+      <symbol id="icon-bell" viewBox="0 0 24 24">
+        <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8 12h4" />
+      </symbol>
+      <symbol id="icon-upload" viewBox="0 0 24 24">
+        <path d="M12 15V4m-4 4 4-4 4 4M5 14v5a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-5" />
+      </symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-6-6 6 6-6 6" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5 12.5 4.5 4L19 7" />
+      </symbol>
+      <symbol id="icon-more" viewBox="0 0 24 24">
+        <circle cx="5" cy="12" r="1" />
+        <circle cx="12" cy="12" r="1" />
+        <circle cx="19" cy="12" r="1" />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="icon-file" viewBox="0 0 24 24">
+        <path d="M7 3.5h7l4 4v13H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z" />
+        <path d="M14 3.5v4h4" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#overview" aria-label="PulmoInsight home">
+          <span class="brand-mark">
+            <svg class="icon"><use href="#icon-lungs" /></svg>
+          </span>
+          <span class="brand-copy">
+            <strong>Pulmo<span>Insight</span></strong>
+            <small>EMPHYSEMA INTELLIGENCE</small>
+          </span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#overview" aria-current="page">
+            <svg class="icon"><use href="#icon-grid" /></svg>
+            <span>Overview</span>
+          </a>
+          <button class="nav-link" id="new-analysis-nav" type="button">
+            <svg class="icon"><use href="#icon-scan" /></svg>
+            <span>New analysis</span>
+            <span class="nav-plus">+</span>
+          </button>
+          <a class="nav-link" href="#recent-analyses">
+            <svg class="icon"><use href="#icon-folder" /></svg>
+            <span>Case library</span>
+            <span class="nav-count">08</span>
+          </a>
+          <a class="nav-link" href="#sample-report">
+            <svg class="icon"><use href="#icon-report" /></svg>
+            <span>Sample report</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="privacy-card">
+          <span class="privacy-indicator"></span>
+          <div>
+            <strong>Local preview</strong>
+            <span>No scan data leaves this browser</span>
+          </div>
+        </div>
+        <div class="profile">
+          <div class="avatar">DR</div>
+          <div class="profile-copy">
+            <strong>Dr. R. Rao</strong>
+            <span>Clinical reviewer</span>
+          </div>
+          <button class="icon-button profile-menu" type="button" aria-label="Profile options">
+            <svg class="icon"><use href="#icon-more" /></svg>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-slash">/</span><strong>Overview</strong></div>
+          <div class="topbar-actions">
+            <label class="search-box">
+              <svg class="icon"><use href="#icon-search" /></svg>
+              <input id="case-search" type="search" placeholder="Search cases" aria-label="Search cases" />
+              <kbd>⌘ K</kbd>
+            </label>
+            <button class="icon-button notification-button" type="button" aria-label="Notifications">
+              <svg class="icon"><use href="#icon-bell" /></svg>
+              <span class="notification-dot"></span>
+            </button>
+            <div class="top-avatar" aria-label="Dr. R. Rao">R</div>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span> FRIDAY, NOVEMBER 27, 2026</div>
+              <h1>Good morning, Dr. Rao <span class="wave">✳</span></h1>
+              <p>Your pulmonary imaging workspace, all in one place.</p>
+            </div>
+            <button class="button button-dark" id="new-analysis-button" type="button">
+              <svg class="icon"><use href="#icon-scan" /></svg>
+              New analysis
+            </button>
+          </section>
+
+          <div class="prototype-notice">
+            <span class="notice-symbol">i</span>
+            <span><strong>Prototype workspace</strong> &nbsp;Sample cases and report values are synthetic. No diagnostic inference is performed.</span>
+            <button class="notice-dismiss" type="button" aria-label="Dismiss notice">
+              <svg class="icon"><use href="#icon-close" /></svg>
+            </button>
+          </div>
+
+          <section class="hero-panel" aria-labelledby="hero-title">
+            <div class="hero-decoration hero-decoration-one"></div>
+            <div class="hero-decoration hero-decoration-two"></div>
+            <div class="hero-copy">
+              <span class="hero-kicker"><span class="sparkle">✳</span> CT-POWERED · AI-ASSISTED</span>
+              <h2 id="hero-title">A clearer view<br />of lung health.</h2>
+              <p>Bring CT imaging and intelligent analysis together to support a more informed review.</p>
+              <button class="button button-light" id="hero-upload-button" type="button">
+                Start an analysis
+                <svg class="icon"><use href="#icon-arrow" /></svg>
+              </button>
+              <div class="hero-footnote">
+                <span class="mini-check"><svg class="icon"><use href="#icon-check" /></svg></span>
+                Deep ensemble <span class="footnote-divider">·</span> LLM-assisted summary
+              </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="scan-frame">
+                <div class="scan-frame-label"><span></span> CT VOLUME · PREVIEW</div>
+                <div class="lung-visual">
+                  <div class="lung lung-left"><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="lung lung-right"><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="trachea"></div>
+                  <div class="bronchus bronchus-left"></div>
+                  <div class="bronchus bronchus-right"></div>
+                  <div class="scan-glow"></div>
+                </div>
+                <div class="scan-coordinates"><span>AXIAL  ·  042 / 128</span><span>▣  1.25 mm</span></div>
+                <div class="scan-lines"></div>
+              </div>
+              <div class="floating-chip chip-ensemble">
+                <span class="chip-icon">✳</span>
+                <span><strong>Deep ensemble</strong><small>Multi-model review</small></span>
+              </div>
+              <div class="floating-chip chip-llm">
+                <span class="llm-icon">✦</span>
+                <span><strong>LLM summary</strong><small>Context, made clear</small></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="stats-grid" aria-label="Workspace snapshot">
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Total cases</span><span class="stat-icon mint"><svg class="icon"><use href="#icon-folder" /></svg></span></div>
+              <div class="stat-value">128 <span class="stat-change">+12.8%</span></div>
+              <div class="stat-caption">Compared with last month</div>
+              <div class="stat-sparkline sparkline-green" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Awaiting review</span><span class="stat-icon lavender"><svg class="icon"><use href="#icon-report" /></svg></span></div>
+              <div class="stat-value">04 <span class="stat-subtle">cases</span></div>
+              <div class="stat-caption">Ready for clinician review</div>
+              <div class="stat-progress"><span style="width: 46%"></span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Model status</span><span class="status-pill"><span></span> DEMO</span></div>
+              <div class="stat-value status-value">Preview mode</div>
+              <div class="stat-caption">Inference API not connected</div>
+              <div class="status-foot"><span class="status-check"><svg class="icon"><use href="#icon-check" /></svg></span> UI ready for integration</div>
+            </article>
+          </section>
+
+          <section class="content-grid">
+            <article class="panel recent-panel" id="recent-analyses">
+              <div class="panel-heading">
+                <div>
+                  <div class="section-eyebrow">YOUR WORKSPACE</div>
+                  <h2>Recent cases <span class="sample-tag">SYNTHETIC</span></h2>
+                </div>
+                <button class="text-button" id="view-all-button" type="button">View all <svg class="icon"><use href="#icon-arrow" /></svg></button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>CASE ID</th><th>SCAN DATE</th><th>ENSEMBLE PREVIEW</th><th>REVIEW STATUS</th><th aria-label="Actions"></th></tr>
+                  </thead>
+                  <tbody id="case-rows">
+                    <tr class="case-row selected" data-case="PI-0248" tabindex="0">
+                      <td><span class="case-id">PI-0248</span><span class="case-type">Chest CT · Synthetic</span></td>
+                      <td>Nov 26, 2026</td>
+                      <td><span class="severity-dot moderate"></span> Moderate <span class="confidence">· 78%</span></td>
+                      <td><span class="review-status review-ready">Ready to review</span></td>
+                      <td><button class="row-more" aria-label="More options for PI-0248" type="button"><svg class="icon"><use href="#icon-more" /></svg></button></td>
+                    </tr>
+                    <tr class="case-row" data-case="PI-0247" tabindex="0">
+                      <td><span class="case-id">PI-0247</span><span class="case-type">Chest CT · Synthetic</span></td>
+                      <td>Nov 25, 2026</td>
+                      <td><span class="severity-dot mild"></span> Mild <span class="confidence">· 84%</span></td>
+                      <td><span class="review-status review-reviewed">Reviewed</span></td>
+                      <td><button class="row-more" aria-label="More options for PI-0247" type="button"><svg class="icon"><use href="#icon-more" /></svg></button></td>
+                    </tr>
+                    <tr class="case-row" data-case="PI-0246" tabindex="0">
+                      <td><span class="case-id">PI-0246</span><span class="case-type">Chest CT · Synthetic</span></td>
+                      <td>Nov 24, 2026</td>
+                      <td><span class="severity-dot low"></span> Low <span class="confidence">· 91%</span></td>
+                      <td><span class="review-status review-reviewed">Reviewed</span></td>
+                      <td><button class="row-more" aria-label="More options for PI-0246" type="button"><svg class="icon"><use href="#icon-more" /></svg></button></td>
+                    </tr>
+                    <tr class="case-row" data-case="PI-0245" tabindex="0">
+                      <td><span class="case-id">PI-0245</span><span class="case-type">Chest CT · Synthetic</span></td>
+                      <td>Nov 22, 2026</td>
+                      <td><span class="severity-dot elevated"></span> Elevated <span class="confidence">· 73%</span></td>
+                      <td><span class="review-status review-pending">In review</span></td>
+                      <td><button class="row-more" aria-label="More options for PI-0245" type="button"><svg class="icon"><use href="#icon-more" /></svg></button></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="empty-state" id="empty-search" hidden>No cases match your search.</div>
+              </div>
+              <div class="table-footer"><span>Showing <strong>4</strong> of 128 synthetic cases</span><div class="pagination"><button type="button" disabled aria-label="Previous page">‹</button><span>1 <i>of</i> 32</span><button type="button" aria-label="Next page">›</button></div></div>
+            </article>
+
+            <article class="panel report-panel" id="sample-report">
+              <div class="report-header">
+                <div>
+                  <div class="section-eyebrow">ILLUSTRATIVE ONLY</div>
+                  <h2>Sample report</h2>
+                </div>
+                <button class="icon-button report-menu" type="button" aria-label="Report options"><svg class="icon"><use href="#icon-more" /></svg></button>
+              </div>
+              <div class="report-case"><span class="report-case-icon"><svg class="icon"><use href="#icon-scan" /></svg></span><span><strong id="report-case-id">PI-0248</strong><small>Chest CT · Synthetic case</small></span><span class="report-date">NOV 26</span></div>
+              <div class="report-severity">
+                <div class="severity-copy"><span>Ensemble classification</span><strong id="report-classification">Moderate <small>demo</small></strong></div>
+                <div class="confidence-ring" id="confidence-ring" style="--confidence: 78"><span id="report-confidence">78<small>%</small></span></div>
+              </div>
+              <div class="model-section">
+                <div class="model-section-heading"><span>Model agreement</span><span>Illustrative</span></div>
+                <div class="model-votes">
+                  <div class="model-vote"><span class="model-mark">D1</span><span>DenseNet</span><strong id="vote-densenet">Moderate</strong></div>
+                  <div class="model-vote"><span class="model-mark">R2</span><span>ResNet</span><strong id="vote-resnet">Moderate</strong></div>
+                  <div class="model-vote"><span class="model-mark">E3</span><span>EfficientNet</span><strong id="vote-efficientnet">Mild</strong></div>
+                </div>
+              </div>
+              <div class="llm-summary">
+                <div class="llm-summary-heading"><span class="summary-sparkle">✳</span><span>LLM-assisted summary</span><span class="demo-label">DEMO</span></div>
+                <p id="report-summary">This synthetic example illustrates how an ensemble output could be summarized for clinician review. It is not based on an actual CT scan.</p>
+              </div>
+              <div class="report-footer"><span><span class="footer-lock">⌑</span> Not for clinical use</span><button class="report-link" id="report-details-button" type="button">Explore demo <svg class="icon"><use href="#icon-arrow" /></svg></button></div>
+            </article>
+          </section>
+
+          <footer class="page-footer">
+            <span>© 2026 PulmoInsight <span class="footer-separator">·</span> Research prototype</span>
+            <span>AI-assisted research interface <span class="footer-separator">·</span> Not a medical device</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="analysis-modal" hidden>
+      <section class="analysis-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-heading">
+          <div class="modal-icon"><svg class="icon"><use href="#icon-scan" /></svg></div>
+          <button class="icon-button modal-close" type="button" aria-label="Close dialog"><svg class="icon"><use href="#icon-close" /></svg></button>
+        </div>
+        <div class="section-eyebrow">NEW WORKSPACE CASE</div>
+        <h2 id="modal-title">Start an analysis</h2>
+        <p class="modal-description">Select a chest CT file to stage it in this browser. Model inference is not connected in this prototype.</p>
+        <label class="dropzone" id="dropzone" for="scan-file">
+          <input id="scan-file" type="file" accept=".dcm,.dicom,.nii,.gz,.zip,.png,.jpg,.jpeg,.webp" />
+          <span class="dropzone-icon"><svg class="icon"><use href="#icon-upload" /></svg></span>
+          <strong>Drop a scan file here</strong>
+          <span>or <span class="browse-link">browse files</span></span>
+          <small>DICOM, NIfTI, ZIP or image · local preview only</small>
+        </label>
+        <div class="selected-file" id="selected-file" hidden>
+          <span class="selected-file-icon"><svg class="icon"><use href="#icon-file" /></svg></span>
+          <span class="selected-file-copy"><strong id="file-name"></strong><small id="file-size"></small></span>
+          <button class="remove-file" id="remove-file" type="button" aria-label="Remove selected file"><svg class="icon"><use href="#icon-close" /></svg></button>
+        </div>
+        <div class="upload-error" id="upload-error" role="status" hidden></div>
+        <div class="modal-info"><span class="info-lock">⌑</span><span>Your file stays in this browser and is not uploaded to a server.</span></div>
+        <div class="modal-actions">
+          <button class="button button-quiet modal-cancel" type="button">Cancel</button>
+          <button class="button button-dark" id="stage-scan-button" type="button" disabled>Stage scan <svg class="icon"><use href="#icon-arrow" /></svg></button>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
